@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "os_id": "hash-os",
+  "build_id": "hash-os-1.0.0-dev1",
+  "service": "hash-health.service",
+  "root": "/home/kelompok2/trpl-customos-project/build/team-overlay",
+  "inputs": {
+    "configs/project.env": "80fbe715a02323f41cc6fd46c73d1e66c94e2146a97cb40ca5aec16c8fdc10fb",
+    "branding/team-style.json": "f706b999884a3c1d076c20e6149c050246b4e487483ad36e5401a54adbee44e7",
+    "branding/desktop-profile.json": "fd3203017764c8caab45b262aecbadc1bdf0ba91f11f898accdd920dc0796265",
+    "tools/team-studio/recipe.py": "f49211c3842d36b752b51c25c22be907c3569203c016e2ca91893fe81f4aa4a2",
+    "tools/team-studio/studio.py": "f9daae4393d508c83984ffccebbee124992c41beb3dc7a0b7872f2a39793ad68",
+    "tools/team-studio/team-feature.py": "26c6189255456eb45a52e7dd1b75115f787775e10afac3a79dadfe2d8a31d447",
+    "tools/team-studio/feature-menu.sh": "c66ff3fd859902e9d333c2c6a253633be8b93f919f2a2860f9cfd6f10003c811",
+    "tools/team-studio/tests/test-feature.py": "2334a92385eff2ec28e9e60f6de63016efa3d4bcf2bce96537fa2e21c445b803",
+    "tools/team-studio/templates/team-center.py": "60cc58f9226be074d2ad1302d00ce60a45d12e761ce6c65c6964cf8aef7f7cd9",
+    "tools/team-studio/templates/team-health.sh": "0e9f64751e4c430e0e88be42b4f5b2e3e26797f535e336a48208a169cd365489",
+    "tools/team-studio/templates/team-session.py": "e833dcc9bfae620ed98caac7ae222ec3fa394c9f753402316a3ad40b73e111cc"
+  },
+  "files": [
+    {
+      "path": "etc/hash-os/policy.txt",
+      "mode": 420,
+      "sha256": "e7fdf1a27638fc162c49b9b05d5f097015df7dd9df9c763b4d1e6d636cdcb78e"
+    },
+    {
+      "path": "etc/lightdm/lightdm-gtk-greeter.conf.d/50-team-greeter.conf",
+      "mode": 420,
+      "sha256": "b3b62950c5473c36804a07875c9e73c04c2230ae8e2094802374f8c6dc20e33f"
+    },
+    {
+      "path": "etc/lightdm/lightdm.conf.d/50-team-desktop.conf",
+      "mode": 420,
+      "sha256": "30125bb1275e9dde108227d11dad283659350a10440e67c7c8f3d44a76d95867"
+    },
+    {
+      "path": "etc/profile.d/90-hash-os-banner.sh",
+      "mode": 420,
+      "sha256": "2bc3656f48ad224306426c645d4adb9d30c941da7c3fa36bb65a074573831db9"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/panel/launcher-10/hash-os-welcome.desktop",
+      "mode": 420,
+      "sha256": "2ca48428276388d9ba73fb37899b839843c3edc52e693634c0e54617307857af"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/panel/launcher-7/hash-os-center.desktop",
+      "mode": 420,
+      "sha256": "06b0796c2fc823c29693e327f57857c5da7cd066d3a46041473a79762607b8f0"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/panel/launcher-8/hash-os-terminal.desktop",
+      "mode": 420,
+      "sha256": "0d79f2868944d8bdc838bf70cc2800b10c5eb15dd719670263268f13bfe72aa9"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/panel/launcher-9/hash-os-files.desktop",
+      "mode": 420,
+      "sha256": "8ab9290d00d996741a5156a9893aad80fc2f2f8e327b57333cb1aa25436148c0"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/terminal/terminalrc",
+      "mode": 420,
+      "sha256": "7160ed077be4ac3c1c4cd06d5e582c0314b3efdf84ffb4546699a678657eac47"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml",
+      "mode": 420,
+      "sha256": "537f7502a5d25c62e83d796ae65499b0508d603227d54f34c93e8ea420ed5bf9"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml",
+      "mode": 420,
+      "sha256": "10794437e08a36b675def170a3a5ed6c3409710514d45b94d7406ed9b6cfc883"
+    },
+    {
+      "path": "etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml",
+      "mode": 420,
+      "sha256": "ab4b800cabaa59dec450d02ab64174b205fe5fdb3a7e034fd10ec70f1f278997"
+    },
+    {
+      "path": "etc/systemd/system/hash-health.service",
+      "mode": 420,
+      "sha256": "b060a8e9cf4b2dabaeacf723ed0959c04c1eb8e18c5a97ffda78dc1c46af854e"
+    },
+    {
+      "path": "etc/trpl-custom-os-release",
+      "mode": 420,
+      "sha256": "7ee258d51452eb40a1818ffcc334ceec1cd7ba677fc217f9667272c08efde422"
+    },
+    {
+      "path": "etc/xdg/autostart/hash-os-session.desktop",
+      "mode": 420,
+      "sha256": "4a8d9efc244f66ee09dd45351aeb5dd632b263461819aa97f71e9904b6993235"
+    },
+    {
+      "path": "usr/local/lib/hash-os/feature-menu.sh",
+      "mode": 493,
+      "sha256": "c66ff3fd859902e9d333c2c6a253633be8b93f919f2a2860f9cfd6f10003c811"
+    },
+    {
+      "path": "usr/local/lib/hash-os/feature-self-test",
+      "mode": 493,
+      "sha256": "e1bddd0aa9e675e5572b1db71e8b5fc0b91e0e99cb5a5d935d33c452753d9d56"
+    },
+    {
+      "path": "usr/local/lib/hash-os/team-center",
+      "mode": 493,
+      "sha256": "60cc58f9226be074d2ad1302d00ce60a45d12e761ce6c65c6964cf8aef7f7cd9"
+    },
+    {
+      "path": "usr/local/lib/hash-os/team-feature.py",
+      "mode": 493,
+      "sha256": "26c6189255456eb45a52e7dd1b75115f787775e10afac3a79dadfe2d8a31d447"
+    },
+    {
+      "path": "usr/local/lib/hash-os/team-health",
+      "mode": 493,
+      "sha256": "17caefb9711f97eae8cb88d624e3e1da59f98850215217d628cdbcf83bea42d0"
+    },
+    {
+      "path": "usr/local/lib/hash-os/team-session",
+      "mode": 493,
+      "sha256": "e833dcc9bfae620ed98caac7ae222ec3fa394c9f753402316a3ad40b73e111cc"
+    },
+    {
+      "path": "usr/local/lib/hash-os/tests/test-feature.py",
+      "mode": 420,
+      "sha256": "2334a92385eff2ec28e9e60f6de63016efa3d4bcf2bce96537fa2e21c445b803"
+    },
+    {
+      "path": "usr/local/lib/hash-os/ui.json",
+      "mode": 420,
+      "sha256": "caecaf676e97cab5b62f3e761c0d34aef2c815db64e2136a73bae5cf752a1676"
+    },
+    {
+      "path": "usr/share/applications/hash-os-center.desktop",
+      "mode": 420,
+      "sha256": "06b0796c2fc823c29693e327f57857c5da7cd066d3a46041473a79762607b8f0"
+    },
+    {
+      "path": "usr/share/applications/hash-os-files.desktop",
+      "mode": 420,
+      "sha256": "8ab9290d00d996741a5156a9893aad80fc2f2f8e327b57333cb1aa25436148c0"
+    },
+    {
+      "path": "usr/share/applications/hash-os-terminal.desktop",
+      "mode": 420,
+      "sha256": "0d79f2868944d8bdc838bf70cc2800b10c5eb15dd719670263268f13bfe72aa9"
+    },
+    {
+      "path": "usr/share/applications/hash-os-welcome.desktop",
+      "mode": 420,
+      "sha256": "2ca48428276388d9ba73fb37899b839843c3edc52e693634c0e54617307857af"
+    },
+    {
+      "path": "usr/share/backgrounds/hash-os-wallpaper.png",
+      "mode": 420,
+      "sha256": "6fa0da14e9f79656d54d9e508842b3503d1d60182913bb15bbd2264c038a5ea4"
+    },
+    {
+      "path": "usr/share/hash-os/banner.txt",
+      "mode": 420,
+      "sha256": "1ea51fae8a1c28d80fa966063431dc47ca719f902248544a998163a352805eb4"
+    },
+    {
+      "path": "usr/share/hash-os/guide.html",
+      "mode": 420,
+      "sha256": "3692943e1569642e692674b92956ce9be444c33762211c6a00c8ee37f98277ac"
+    },
+    {
+      "path": "usr/share/hash-os/logo.svg",
+      "mode": 420,
+      "sha256": "63545e417b01c28d1d62c317054c5c074cd9e5cdc24c08dfe7c7ef027462170f"
+    },
+    {
+      "path": "usr/share/hash-os/welcome.html",
+      "mode": 420,
+      "sha256": "96a321b206f37fc50df3442c17136d87c3adec82fff296c64849915b584a101a"
+    },
+    {
+      "path": "usr/share/pixmaps/hash-os.svg",
+      "mode": 420,
+      "sha256": "63545e417b01c28d1d62c317054c5c074cd9e5cdc24c08dfe7c7ef027462170f"
+    },
+    {
+      "path": "usr/share/plymouth/themes/hash-os/hash-os.plymouth",
+      "mode": 420,
+      "sha256": "e753f4c517bee689d1d3fd2a0901839a49eceade84361ab6ce4b308bc01da604"
+    },
+    {
+      "path": "usr/share/plymouth/themes/hash-os/logo.png",
+      "mode": 420,
+      "sha256": "c47aff2e28682fc553f32cba12ff749c4058274ca408c60d54b500ba6fc80578"
+    },
+    {
+      "path": "usr/share/plymouth/themes/hash-os/splash.script",
+      "mode": 420,
+      "sha256": "1b837dd106de91c05af2dbc426bca15f923df39777b61509e075fc7c36d7a754"
+    },
+    {
+      "path": "var/lib/hash-os/README",
+      "mode": 420,
+      "sha256": "f97f20db3771734cbdd07c9726ef696ad3327d25835e754a144d35dc8c6243df"
+    }
+  ]
+}

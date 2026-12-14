@@ -1,0 +1,11 @@
+{
+  "profile_revision": "1",
+  "gtk_theme": "Adwaita",
+  "icon_theme": "Yaru-olive-dark",
+  "font": "Sans 10",
+  "terminal_font": "Monospace 11",
+  "top_panel_size": 32,
+  "dock_size": 44,
+  "compositing": false,
+  "first_login_welcome": true
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=HashOS Welcome
+Comment=Panduan pengguna tim
+Exec=xdg-open /usr/share/hash-os/welcome.html
+Icon=hash-os
+Terminal=false
+Categories=Utility;

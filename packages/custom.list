@@ -1,0 +1,39 @@
+# Paket HashOS - satu per baris
+# Desktop dan login
+xfce4
+xfce4-terminal
+xfce4-screenshooter
+thunar
+xfconf
+xdg-utils
+lightdm
+lightdm-gtk-greeter
+adwaita-icon-theme
+yaru-theme-gtk
+# Boot splash
+plymouth-themes
+plymouth-label
+# Fitur dan keamanan
+zenity
+ufw
+python3
+# Alat belajar pemrograman dan Linux
+build-essential
+vim
+tree
+htop
+tmux
+neofetch
+bash-completion
+manpages-dev
+# Dokumentasi offline
+python3-doc
+cppreference-doc-en-html
+openjdk-17-doc
+# Office (bahasa Indonesia)
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-l10n-id
+libreoffice-help-id
+

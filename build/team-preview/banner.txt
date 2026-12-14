@@ -1,0 +1,5 @@
++------------------------------------------------------+
+| HS  HashOS
+| Tim Hash / 1.0.0
+| Materi lokal dan ruang belajar yang tertata dan mudah digunakan
++------------------------------------------------------+

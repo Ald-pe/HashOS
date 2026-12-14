@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10253f"/><stop offset="1" stop-color="#174f68"/></linearGradient></defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <path d="M0 850 C420 650 690 1120 1120 840 S1650 720 1920 820" fill="none" stroke="#36c2d4" stroke-opacity=".35" stroke-width="5"/>
+  <circle cx="1550" cy="230" r="190" fill="#36c2d4" fill-opacity=".13"/>
+  <rect x="145" y="185" width="12" height="520" fill="#e9b95e"/>
+  <text x="205" y="345" fill="#ffffff" font-family="sans-serif" font-size="92" font-weight="700">HashOS</text>
+  <text x="210" y="425" fill="#d7edf2" font-family="sans-serif" font-size="34">hash-os - Development Build 1.0.0</text>
+  <text x="210" y="610" fill="#d7edf2" font-family="sans-serif" font-size="28">hash-os-1.0.0-dev1</text>
+</svg>

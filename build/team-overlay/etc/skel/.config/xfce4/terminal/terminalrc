@@ -1,0 +1,5 @@
+[Configuration]
+FontName=Monospace 11
+ColorForeground=#F3F6FC
+ColorBackground=#0E1830
+ScrollingLines=10000

@@ -1,0 +1,18 @@
+[Unit]
+Description=HashOS readiness and resource report
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+DynamicUser=yes
+ExecStart=/usr/local/lib/hash-os/team-health
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

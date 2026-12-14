@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=HashOS Control Center
+Exec=/usr/local/lib/hash-os/team-center
+Icon=hash-os
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,17 @@
+# Template untuk dibahas, belum untuk dipasang atau diaktifkan pada modul ini.
+# Tahap Custom OS kelak harus mengganti TODO, meninjau privilege, dan menguji di VM bersih.
+[Unit]
+Description=pemeriksaan kesehatan Custom OS
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=student
+ExecStart=/usr/local/lib/hash-os/trpl-healthcheck
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

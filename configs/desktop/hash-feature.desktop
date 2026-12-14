@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Materi Lokal
+Comment=Buka dan periksa materi
+Exec=/usr/local/lib/hash-os/feature-menu.sh
+Icon=hash-os
+Terminal=true
+Categories=Education;
+

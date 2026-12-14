@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=HashOS Terminal
+Exec=xfce4-terminal --command="bash --login"
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;

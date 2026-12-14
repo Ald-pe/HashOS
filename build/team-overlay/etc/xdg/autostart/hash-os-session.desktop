@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=HashOS Session
+Exec=/usr/local/lib/hash-os/team-session
+Icon=hash-os
+Terminal=false
+Categories=Utility;
+OnlyShowIn=XFCE;

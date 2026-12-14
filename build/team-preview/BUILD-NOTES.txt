@@ -1,0 +1,3 @@
+Hasil generator lokal. Belum dipasang ke OS.
+Lengkapi TODO panduan. Ekspor SVG ke PNG sebelum Plymouth.
+Runtime desktop, service, boot dan ISO harus diuji pada VM Linux.

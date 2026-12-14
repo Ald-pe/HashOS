@@ -1,0 +1,10 @@
+{
+  "id": "hash-os",
+  "name": "HashOS",
+  "build": "hash-os-1.0.0-dev1",
+  "mission": "Materi lokal dan ruang belajar yang tertata dan mudah digunakan",
+  "wallpaper": "/usr/share/backgrounds/hash-os-wallpaper.png",
+  "welcome": "/usr/share/hash-os/welcome.html",
+  "profile_revision": "1",
+  "first_login_welcome": true
+}

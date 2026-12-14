@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=HashOS
+Description=Tema latihan tim
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/hash-os
+ScriptFile=/usr/share/plymouth/themes/hash-os/splash.script
