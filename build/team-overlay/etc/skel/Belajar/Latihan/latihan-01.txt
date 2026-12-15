@@ -1,0 +1,5 @@
+LATIHAN 1: Perkenalan
+1. Buat program yang mencetak namamu.
+2. Buat program yang mencetak hasil 7 x 8.
+3. Buat program yang meminta nama lalu menyapa orang itu.
+Kerjakan dengan bahasa pilihanmu di folder Pemrograman.

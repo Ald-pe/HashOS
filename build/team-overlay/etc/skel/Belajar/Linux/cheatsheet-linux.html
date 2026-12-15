@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contekan Perintah Linux</title>
+<style>
+:root{
+  --bg:#f3f6fa; --panel:#ffffff; --ink:#1b2733; --muted:#566676; --line:#d5dee8;
+  --accent:#1f5f8b; --code-bg:#e8eef5; --warn-bg:#fbeee9; --warn:#a63d24;
+  --sans:"Ubuntu","Noto Sans","DejaVu Sans",system-ui,sans-serif;
+  --mono:"Ubuntu Mono","DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#11181f;--panel:#18222c;--ink:#dce6ee;--muted:#93a4b4;--line:#2a3846;
+  --accent:#6fb3e0;--code-bg:#1f2c39;--warn-bg:#2b1d1a;--warn:#f0a089}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+header,main{max-width:56rem;margin:0 auto;padding:0 1rem}
+header{padding-top:2rem}
+h1{font-size:1.9rem;margin:0 0 .25rem}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:.7rem 1rem;margin:1.2rem 0 0;max-width:60ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:1rem 0;margin-top:.5rem}
+.prompt{display:flex;align-items:center;gap:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.55rem .9rem}
+.prompt:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.prompt span{font-family:var(--mono);color:var(--accent);font-weight:bold}
+.prompt input{flex:1;border:0;background:transparent;color:var(--ink);font:1rem var(--mono);outline:none}
+section{margin:1.8rem 0}
+h2{font-size:1.2rem;margin:0 0 .6rem;padding-left:.7rem;border-left:4px solid var(--accent)}
+.row{display:grid;grid-template-columns:11rem 1fr 1fr;gap:.4rem 1rem;align-items:start;padding:.65rem .9rem;background:var(--panel);border:1px solid var(--line);border-bottom:0}
+.row:first-of-type{border-radius:6px 6px 0 0}
+.row:last-of-type{border-bottom:1px solid var(--line);border-radius:0 0 6px 6px}
+.row:only-of-type{border-radius:6px}
+code,.ex{font-family:var(--mono);font-size:.95rem}
+.cmd{font-weight:bold;color:var(--accent);word-break:break-word}
+.ex{background:var(--code-bg);border:0;color:var(--ink);padding:.2rem .5rem;border-radius:4px;text-align:left;cursor:pointer;width:100%;white-space:pre-wrap;word-break:break-word}
+.ex:hover{outline:1px solid var(--accent)}
+.ex:focus-visible{outline:2px solid var(--accent)}
+.ex.ok::after{content:" (tersalin)";color:var(--accent);font-family:var(--sans);font-size:.8rem}
+.kosong{color:var(--muted);padding:1rem 0}
+footer{max-width:56rem;margin:2rem auto;padding:0 1rem 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:40rem){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Contekan perintah Linux</h1>
+  <p>Daftar perintah dasar untuk belajar Linux dan pemrograman. Bisa dibuka tanpa internet. Klik contoh perintah untuk menyalinnya, lalu tempel di terminal.</p>
+  <p class="warn">Hati-hati: <code>rm</code> menghapus permanen (tidak ada tempat sampah) dan <code>sudo</code> menjalankan perintah sebagai admin. Baca perintahnya sekali lagi sebelum menekan Enter.</p>
+</header>
+<main>
+  <div class="bar">
+    <label class="prompt"><span>$</span>
+      <input id="cari" type="search" placeholder="cari perintah, misalnya: salin, hapus, folder" autocomplete="off" aria-label="Cari perintah">
+    </label>
+  </div>
+  <div id="daftar"></div>
+  <noscript><p>Halaman ini membutuhkan JavaScript aktif di browser untuk menampilkan daftar perintah.</p></noscript>
+</main>
+<footer>Buka terminal dengan Ctrl + Alt + T. Untuk penjelasan lengkap suatu perintah, ketik <code>man nama-perintah</code> (keluar dengan tombol q).</footer>
+
+<script>
+var DATA = [
+ ["Berpindah folder", [
+  ["pwd","Menampilkan lokasi folder saat ini","pwd"],
+  ["ls","Melihat isi folder (-l rinci, -a termasuk file tersembunyi)","ls -la"],
+  ["cd","Pindah ke folder lain (.. naik satu tingkat, ~ ke Home)","cd ~/Belajar"],
+  ["tree","Menampilkan isi folder berbentuk pohon","tree ~/Belajar"]
+ ]],
+ ["File dan folder", [
+  ["mkdir","Membuat folder (-p membuat sekaligus folder induknya)","mkdir -p Belajar/Python/Latihan"],
+  ["touch","Membuat file kosong","touch catatan.txt"],
+  ["cp","Menyalin file (-r untuk folder)","cp catatan.txt cadangan.txt"],
+  ["mv","Memindah file atau mengganti nama","mv catatan.txt Belajar/Modul/"],
+  ["rm","Menghapus file permanen (-r untuk folder)","rm catatan.txt"],
+  ["rmdir","Menghapus folder yang kosong","rmdir folder-kosong"]
+ ]],
+ ["Membaca dan mengedit file", [
+  ["cat","Menampilkan seluruh isi file","cat catatan.txt"],
+  ["less","Membaca file panjang per halaman (keluar dengan q)","less /etc/os-release"],
+  ["head / tail","Menampilkan baris awal atau akhir file","head -n 5 kode.py"],
+  ["nano","Editor teks sederhana (Ctrl+O simpan, Ctrl+X keluar)","nano catatan.txt"],
+  ["vim","Editor teks yang kuat. Belajar dulu dengan vimtutor","vimtutor"]
+ ]],
+ ["Mencari dan bantuan", [
+  ["grep","Mencari teks di dalam file","grep 'print' kode.py"],
+  ["find","Mencari file berdasarkan nama","find ~ -name '*.py'"],
+  ["which","Menunjukkan lokasi sebuah program","which python3"],
+  ["man","Membuka manual sebuah perintah","man ls"],
+  ["history","Melihat riwayat perintah yang pernah dijalankan","history"]
+ ]],
+ ["Izin dan pengguna", [
+  ["sudo","Menjalankan perintah sebagai admin","sudo apt update"],
+  ["whoami","Menampilkan nama pengguna yang sedang aktif","whoami"],
+  ["chmod","Mengubah izin file (+x agar bisa dijalankan)","chmod +x skrip.sh"]
+ ]],
+ ["Memasang dan mengelola aplikasi (apt)", [
+  ["apt update","Memperbarui daftar paket (butuh internet)","sudo apt update"],
+  ["apt install","Memasang aplikasi","sudo apt install vim"],
+  ["apt remove","Menghapus aplikasi","sudo apt remove vim"],
+  ["apt search","Mencari paket berdasarkan kata kunci","apt search editor"]
+ ]],
+ ["Informasi sistem", [
+  ["df","Melihat sisa ruang disk","df -h"],
+  ["free","Melihat pemakaian memori","free -h"],
+  ["top / htop","Memantau proses yang berjalan (keluar dengan q)","htop"],
+  ["ps","Menampilkan daftar proses","ps aux"],
+  ["kill","Menghentikan proses berdasarkan nomor PID","kill 1234"],
+  ["uname","Menampilkan informasi sistem dan kernel","uname -a"],
+  ["clear","Membersihkan layar terminal","clear"],
+  ["shutdown","Mematikan komputer","shutdown now"]
+ ]],
+ ["Jaringan dasar", [
+  ["ip","Melihat alamat jaringan","ip a"],
+  ["ping","Mengecek koneksi ke alamat lain (butuh jaringan)","ping -c 4 8.8.8.8"]
+ ]],
+ ["Menjalankan program", [
+  ["python3","Menjalankan program Python","python3 halo.py"],
+  ["gcc","Mengompilasi dan menjalankan program C","gcc halo.c -o halo && ./halo"],
+  ["g++","Mengompilasi dan menjalankan program C++","g++ halo.cpp -o halo && ./halo"],
+  ["javac / java","Mengompilasi dan menjalankan program Java","javac Halo.java && java Halo"],
+  ["git","Menyimpan riwayat perubahan kode","git init"],
+  ["git commit","Menyimpan perubahan dengan pesan","git add . && git commit -m 'pesan'"]
+ ]],
+ ["Dasar Vim", [
+  ["i","Masuk mode mengetik","i"],
+  ["Esc","Kembali ke mode perintah","Esc"],
+  [":w","Menyimpan file",":w"],
+  [":wq","Menyimpan lalu keluar",":wq"],
+  [":q!","Keluar tanpa menyimpan",":q!"]
+ ]],
+ ["Pintasan terminal", [
+  ["Ctrl + C","Menghentikan program yang sedang berjalan","Ctrl + C"],
+  ["Tab","Melengkapi nama file atau perintah secara otomatis","cd Bel[Tab]"],
+  ["Panah atas","Memanggil perintah sebelumnya","Panah atas"],
+  ["Ctrl + L","Membersihkan layar","Ctrl + L"]
+ ]]
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function render(q){
+  q = (q||"").toLowerCase().trim();
+  var out = "", total = 0;
+  DATA.forEach(function(sec){
+    var rows = sec[1].filter(function(r){
+      return !q || (r[0]+" "+r[1]+" "+r[2]+" "+sec[0]).toLowerCase().indexOf(q) > -1;
+    });
+    if(!rows.length) return;
+    total += rows.length;
+    out += "<section><h2>"+esc(sec[0])+"</h2>";
+    rows.forEach(function(r){
+      out += '<div class="row"><code class="cmd">'+esc(r[0])+'</code><span>'+esc(r[1])+
+             '</span><button type="button" class="ex" data-t="'+esc(r[2])+'">'+esc(r[2])+'</button></div>';
+    });
+    out += "</section>";
+  });
+  document.getElementById("daftar").innerHTML = total ? out : '<p class="kosong">Tidak ada perintah yang cocok. Coba kata kunci lain.</p>';
+}
+
+function salin(teks, el){
+  function tandai(){ el.classList.add("ok"); setTimeout(function(){el.classList.remove("ok");},1200); }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(teks).then(tandai, function(){fallback();});
+  } else { fallback(); }
+  function fallback(){
+    var t = document.createElement("textarea");
+    t.value = teks; document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); tandai(); }catch(e){}
+    document.body.removeChild(t);
+  }
+}
+
+document.getElementById("cari").addEventListener("input", function(e){ render(e.target.value); });
+document.getElementById("daftar").addEventListener("click", function(e){
+  var b = e.target.closest(".ex");
+  if(b) salin(b.getAttribute("data-t"), b);
+});
+render("");
+</script>
+</body>
+</html>

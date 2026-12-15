@@ -1,0 +1,9 @@
+Cara menjalankannya
+PYTHON
+(python3 halo.py)
+
+C
+(gcc halo.c -o halo)
+
+JAVA
+(javac Halo.java)

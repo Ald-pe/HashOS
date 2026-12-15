@@ -1,0 +1,6 @@
+LATIHAN 2: Linux dasar
+1. Buat folder bernama percobaan di Home.
+2. Di dalamnya, buat file catatan.txt lalu isi dengan nano.
+3. Salin file itu menjadi cadangan.txt.
+4. Hapus folder percobaan beserta isinya.
+Petunjuk: lihat cheat sheet di folder Linux.

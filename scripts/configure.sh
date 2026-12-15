@@ -26,4 +26,13 @@ fi
 
 echo "Menerapkan overlay ${OS_NAME} (${BUILD_ID}), mode=${MODE}, dry-run=${DRY_RUN}"
 python3 "${RECIPE}" "${ARGS[@]}"
+
+# --- Login: LightDM sebagai display manager (khusus VM) ---
+if [[ "${MODE}" == "vm" ]]; then
+  run_cmd bash -c "echo 'lightdm shared/default-x-display-manager select lightdm' | debconf-set-selections"
+  run_cmd dpkg-reconfigure -f noninteractive lightdm
+  run_cmd systemctl enable lightdm.service
+  run_cmd systemctl set-default graphical.target
+fi
+
 echo "configure.sh selesai"

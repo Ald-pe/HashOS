@@ -1,0 +1,4 @@
+Folder ini berisi materi belajar.
+- Cheat sheet perintah Linux: ~/Belajar/Linux/cheatsheet-linux.html
+- Dokumentasi Python offline: /usr/share/doc/python3-doc/html/index.html
+- Latihan Vim: ketik vimtutor di terminal

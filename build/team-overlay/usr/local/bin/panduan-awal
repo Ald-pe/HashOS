@@ -1,0 +1,8 @@
+#!/bin/bash
+MARKER="$HOME/.config/panduan-awal-selesai"
+if [ ! -f "$MARKER" ]; then
+  mkdir -p "$HOME/.config"
+  touch "$MARKER"
+  sleep 3
+  xdg-open "$HOME/Belajar/Panduan/index.html"
+fi
