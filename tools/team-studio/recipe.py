@@ -271,7 +271,7 @@ def verify_target(mode,snapshot):
     release=Path('/etc/os-release').read_text()
     if not re.search(r'^ID=ubuntu$',release,re.M) or not re.search(r'^VERSION_ID="24\.04"$',release,re.M):
         raise ValueError('Target bukan Ubuntu 24.04')
-    chroot=subprocess.run(['systemd-detect-virt','--chroot'],capture_output=True).returncode==0
+    chroot=subprocess.run(['systemd-detect-virt','--chroot'],capture_output=True).returncode==0 or subprocess.run(['systemd-detect-virt','--container'],capture_output=True,text=True).stdout.strip()=='systemd-nspawn'
     if mode=='image':
         if not chroot:raise ValueError('Mode image hanya untuk chroot Cubic yang terdeteksi')
     else:

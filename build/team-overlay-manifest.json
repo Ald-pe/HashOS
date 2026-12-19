@@ -8,7 +8,7 @@
     "configs/project.env": "80fbe715a02323f41cc6fd46c73d1e66c94e2146a97cb40ca5aec16c8fdc10fb",
     "branding/team-style.json": "f706b999884a3c1d076c20e6149c050246b4e487483ad36e5401a54adbee44e7",
     "branding/desktop-profile.json": "fd3203017764c8caab45b262aecbadc1bdf0ba91f11f898accdd920dc0796265",
-    "tools/team-studio/recipe.py": "f49211c3842d36b752b51c25c22be907c3569203c016e2ca91893fe81f4aa4a2",
+    "tools/team-studio/recipe.py": "ebfbf5a9e29d3c1563bcc982a65db4cfcdeda5728b1c67bf921ff8b3a3c2607b",
     "tools/team-studio/studio.py": "f9daae4393d508c83984ffccebbee124992c41beb3dc7a0b7872f2a39793ad68",
     "tools/team-studio/team-feature.py": "26c6189255456eb45a52e7dd1b75115f787775e10afac3a79dadfe2d8a31d447",
     "tools/team-studio/feature-menu.sh": "c66ff3fd859902e9d333c2c6a253633be8b93f919f2a2860f9cfd6f10003c811",
