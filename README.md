@@ -1,41 +1,113 @@
-# Berkas Latihan Project Akhir 0
+# HashOS
 
-Berkas latihan ini mengikuti struktur `TRPL-CustomOS-Project-Starter` versi 1.1.1. Kelompok memasang XFCE dan LightDM pada VM, mengatur tampilan, lalu memakai konfigurasi `configs/project.env` dari starter yang sama. Program C di `branding/wallpaper/generate-brand.c` membaca identitas produk itu, menampilkan banner ASCII, dan membuat source wallpaper SVG. PNG yang diekspor kelak menjadi aset wallpaper untuk starter.
+**Materi lokal dan ruang belajar yang tertata dan mudah digunakan.**
 
-Ikuti `docs/PRAKTIK_XFCE.md` dan modul utama. Instalasi serta penghapusan paket hanya dilakukan pada VM yang memiliki snapshot VirtualBox. Jangan menjalankan perintah tersebut pada macOS. GNOME dihapus setelah XFCE diuji dan simulasi APT disetujui dosen; tidak ada langkah memasang GNOME kembali. Perubahan Plymouth memerlukan snapshot tambahan dan pendampingan dosen.
+HashOS adalah sistem operasi kustom berbasis **Ubuntu 24.04** dengan desktop **XFCE** dan login manager **LightDM**. Dibuat oleh **Tim Hash** sebagai proyek praktikum Sistem Operasi (TRPL), HashOS ditujukan untuk belajar pemrograman dan Linux, termasuk saat tidak ada koneksi internet.
 
-Salin template project.env dengan nama konfigurasi aktif. Formatnya data `KEY="VALUE"`; jangan menjalankan atau memuatnya dengan perintah `source`.
+| | |
+|---|---|
+| Nama / ID | HashOS / `hash-os` |
+| Versi | 1.0.0 |
+| Build saat ini | `hash-os-1.0.0-dev1` (channel `development`) |
+| Basis | Ubuntu 24.04 (amd64) |
+| Desktop | XFCE 4.18, LightDM |
+| Status | Dalam pengembangan. ISO rilis (RC) belum final |
+
+## Fitur
+
+- **Ringan dan tertata**: XFCE dengan panel, launcher, tema, dan wallpaper HashOS sebagai default akun baru.
+- **Belajar offline**: dokumentasi Python, C/C++ (cppreference), Java (OpenJDK 17), dan manual pemrograman sudah terpasang.
+- **Folder `Belajar`** di home setiap pengguna baru:
+  - `Panduan/index.html` : panduan langkah demi langkah memahami HashOS
+  - `Linux/cheatsheet-linux.html` : cheat sheet perintah Linux
+  - `Modul/BACA-DULU.txt` : petunjuk awal
+  - `Pemrograman/` : contoh `halo.c`, `Halo.java`, `halo.py`, dan `cara-menjalankan.txt`
+  - `Latihan/` : soal latihan
+- **Alat kerja siap pakai**: `vim`, `tmux`, `htop`, `tree`, `build-essential`, `neofetch` (logo memakai `jp2a`), dan LibreOffice (Writer, Calc, Impress) berbahasa Indonesia.
+- **Pusat kendali HashOS** (`team-center`), halaman sambutan, dan banner terminal.
+- **Layanan monitoring** `hash-health.service`.
+- **Firewall UFW**: koneksi masuk ditolak secara default, koneksi keluar diizinkan.
+
+## Isi repository
+
+| Folder | Fungsi |
+|---|---|
+| `scripts/` | Skrip otomasi: `install.sh`, `configure.sh`, dan pustaka bantu `lib/common.sh` |
+| `packages/` | `custom.list`, daftar paket yang dipasang |
+| `configs/` | `project.env` (identitas build), profil desktop, dan konfigurasi shell |
+| `tools/team-studio/` | Generator aset (`studio.py`) dan resep penerapan (`recipe.py`) |
+| `build/` | Hasil generator: `team-preview/` (aset) dan `team-overlay/` (bahan penerapan) |
+| `branding/`, `assets/`, `backgrounds/` | Logo, wallpaper, dan aset visual |
+| `systemd/`, `service/` | Unit dan program layanan |
+| `tests/` | Pengujian |
+| `docs/`, `evidence/`, `lampiran/` | Dokumentasi, bukti pengujian, dan lampiran |
+
+## Cara menerapkan ke VM Ubuntu
+
+Penerapan dilakukan di **VM Ubuntu 24.04 yang bersih**, bukan di komputer utama. Ambil snapshot VM terlebih dahulu.
 
 ```bash
-cp -r starter-payload "$HOME/trpl-customos-project"
-cd "$HOME/trpl-customos-project"
-cp configs/project.env.example configs/project.env
-chmod +x bin/trpl-healthcheck.sh tests/check-prototype.sh
-mkdir -p evidence
+git clone https://github.com/Ald-pe/HashOS.git ~/trpl-customos-project
+cd ~/trpl-customos-project
+
+# 1. Lihat rencana tanpa mengubah sistem
+sudo bash scripts/install.sh --dry-run
+
+# 2. Pasang paket
+sudo bash scripts/install.sh --confirm-snapshot NAMA-SNAPSHOT
+
+# 3. Bangun aset dan overlay
+python3 tools/team-studio/studio.py build --root .
+python3 tools/team-studio/recipe.py prepare --root .
+
+# 4. Terapkan konfigurasi
+sudo bash scripts/configure.sh --dry-run
+sudo bash scripts/configure.sh --confirm-snapshot NAMA-SNAPSHOT
 ```
 
-Isi nilai proyek pada `configs/project.env`. Untuk latihan branding, nilai minimum yang dipakai adalah `OS_NAME`, `OS_ID`, `OS_VERSION`, `BUILD_CHANNEL`, `BUILD_ID`, dan `BRANDING_WALLPAPER_PATH`. File lengkap pada starter resmi juga berisi pengaturan target dan kebijakan proyek. Parser starter membaca file sebagai data dan tidak mengeksekusi shell.
+Ganti `NAMA-SNAPSHOT` dengan nama snapshot VM yang kamu buat. Opsi `--confirm-snapshot` hanya pengakuan bahwa snapshot sudah ada, skrip tidak memeriksanya. Setelah selesai, restart VM, pilih sesi **XFCE** di layar login, dan uji dengan **akun baru**, karena default desktop hanya berlaku untuk akun yang dibuat setelah penerapan.
 
-Jalankan pemeriksaan latihan tanpa `sudo`:
+## Membuat ISO dengan Cubic
+
+ISO dibuat dari ISO Ubuntu Desktop 24.04 memakai [Cubic](https://github.com/PJ-Singh-001/Cubic) pada VM build terpisah. Garis besarnya:
+
+1. Buat arsip source dari root repository, lalu salin ke terminal Cubic.
+2. Pasang paket dari `packages/custom.list` di terminal Cubic (`apt-get`).
+3. Jalankan `python3 tools/team-studio/recipe.py apply --root . --mode image`.
+4. Salin bahan `etc/skel` (`.bashrc`, konfigurasi neofetch, folder `Belajar`) yang belum termasuk dalam manifest resep.
+5. Aktifkan layanan dengan `systemctl --root=/ enable`, atur UFW dan Plymouth, lalu bangun ISO lewat halaman Generate.
+
+Catatan teknis:
+
+- Cubic versi 2026.09.110 berjalan di container `systemd-nspawn`, bukan chroot klasik. Pemeriksaan target pada `recipe.py` diperluas agar menerima lingkungan ini. Mode `image` tetap ditolak di luar Cubic.
+- Resep saat ini hanya menerima target **Ubuntu 24.04**.
+- Berkas ISO berukuran besar dan **tidak disimpan di Git**.
+
+## Pengujian
+
+Setelah ISO dibuat, uji di VM kosong (UEFI): live session, instalasi ke disk virtual, first boot tanpa ISO, lalu login dengan akun baru. Periksa:
 
 ```bash
-bash tests/check-prototype.sh
-bash bin/trpl-healthcheck.sh | tee evidence/healthcheck.txt
+echo $XDG_CURRENT_DESKTOP                 # XFCE
+cat /etc/X11/default-display-manager      # /usr/sbin/lightdm
+sudo ufw status verbose
+systemctl status hash-health.service --no-pager
+/usr/local/lib/hash-os/feature-self-test
 ```
 
-## Membuat banner dan wallpaper dari satu program C
+Hasil setiap pengujian dicatat apa adanya (PASS, FAIL, BLOCKED, atau NOT RUN) di folder `evidence/`.
 
-Program `branding/wallpaper/generate-brand.c` membaca `configs/project.env`. Saat dijalankan, program mencetak banner ASCII dan menghasilkan source SVG di `branding/wallpaper/` dengan identitas yang sama. Source file ini juga berada pada jalur yang sama dalam starter proyek resmi. Jika perintah `cc` belum tersedia, minta dosen menyetujui pemasangan compiler: `sudo apt update`, lalu `sudo apt install build-essential`.
+## Spesifikasi VM yang disarankan
 
-```bash
-cc -Wall -Wextra -std=c11 branding/wallpaper/generate-brand.c -o /tmp/generate-brand
-/tmp/generate-brand configs/project.env
-```
+CPU 2, RAM minimal 3800 MiB (disarankan 4 GB), disk minimal 38 GB, UEFI aktif, jaringan NAT.
 
-Argumen pertama adalah lokasi `project.env`; argumen kedua, bila diberikan, menentukan nama SVG keluaran. File konfigurasi tidak dijalankan sebagai shell script. Executable di `/tmp` hanya untuk uji lokal dan tidak perlu dikumpulkan.
+## Tim
 
-Buka SVG yang dihasilkan di peramban atau Inkscape untuk memeriksanya dan mengubah source. Ekspor hasilnya menjadi PNG, lalu terapkan pada XFCE lewat `Settings` > `Desktop` > `Background`. Catat lokasi pemasangan PNG pada `BRANDING_WALLPAPER_PATH` di `configs/project.env`. Dalam starter resmi, PNG yang diuji menjadi aset yang kelak dipasang ke sistem; SVG merupakan source editable.
+Tim Hash, Praktikum Sistem Operasi TRPL, Tahun Akademik 2026/2027.
 
+## Lisensi dan kredit
+
+Aset visual HashOS (logo dan wallpaper) dibuat oleh Tim Hash. Paket Ubuntu dan perangkat lunak pihak ketiga tetap mengikuti lisensi masing-masing.
 Program hanya membuat berkas SVG di folder proyek dan mencetak identitas produk ke terminal. Program tidak mengubah berkas sistem atau konfigurasi shell. Jangan kumpulkan executable sementara dari `/tmp`; kumpulkan source C, konfigurasi latihan, SVG, PNG ekspor, dan bukti hasil.
 
 Jika desktop akhir bermasalah, jangan memasang GNOME kembali atau menjalankan `apt autoremove`. Pulihkan snapshot awal bersama dosen. Berkas dalam `systemd/` hanya untuk dibaca; jangan memasang atau mengaktifkannya.
